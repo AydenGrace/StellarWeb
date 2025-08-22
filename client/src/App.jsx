@@ -23,7 +23,7 @@ function App() {
             />
           </h1>
           <ShinyText
-            text={"L'agence qui ira vous conquérir les étoiles"}
+            text={"L'agence digitale qui ira vous conquérir les étoiles"}
             className="sm:text-[1rem] text-[14px] font-display"
           />
         </div>
