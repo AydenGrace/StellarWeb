@@ -78,8 +78,14 @@ export default function BlurText({
     stepCount === 1 ? 0 : i / (stepCount - 1)
   );
   return (
-    <span ref={ref} className={`blur-text ${className} flex flex-wrap`}>
+    <span
+      ref={ref}
+      className={`blur-text ${className} flex flex-wrap gap-x-4 sm:gap-x-8`}
+    >
       {elements.map((segment, index) => {
+        console.log(segment);
+        console.log(index);
+
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 
         const spanTransition = {
@@ -100,8 +106,8 @@ export default function BlurText({
               index === elements.length - 1 ? onAnimationComplete : undefined
             }
           >
-            {segment === " " ? "\u00A0" : segment}
-            {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
+            {segment === " " ? "" : segment}
+            {animateBy === "words" && index < elements.length - 1 && ""}
           </motion.span>
         );
       })}
